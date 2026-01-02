@@ -1,0 +1,11 @@
+apiVersion: route.openshift.io/v1                                         
+kind: Route                                                               
+metadata:                                                                 
+  name: andres-argocd-demo                                                        
+  labels:                                                                 
+    app: andres-argocd-demo                                                       
+spec:                                                                     
+  to:                                                                     
+    kind: Service                                                         
+    name: andres-argocd-demo                                                      
+    weight: 100

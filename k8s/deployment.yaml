@@ -1,0 +1,28 @@
+apiVersion: apps/v1                                                       
+kind: Deployment                                                          
+metadata:                                                                 
+  name: andres-argocd-demo                                                        
+  labels:                                                                 
+    app: andres-argocd-demo                                                       
+spec:                                                                     
+  replicas: 2                                                             
+  selector:                                                               
+    matchLabels:                                                          
+      app: andres-argocd-demo                                                     
+  template:                                                               
+    metadata:                                                             
+      labels:                                                             
+        app: andres-argocd-demo                                                   
+    spec:                                                                 
+      containers:                                                         
+        - name: nginx                                                       
+          image: quay.io/kurs/demoserver-a:latest                                                 
+          ports:                                                            
+          - containerPort: 5000                                              
+          resources:                                                        
+            requests:                                                       
+              memory: "64Mi"                                                
+              cpu: "100m"                                                   
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
